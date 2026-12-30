@@ -63,36 +63,36 @@ service SysConfig
     //--------------------------------------------------------------------------
     // Time zone configuration
 
-    // List time zone _areas_, which are continents or oceans. Results are
+    // List time zone _regions_, which are continents or oceans. Results are
     // sorted roughly with a west to east then north to south bias.
-    rpc ListTimezoneAreas (google.protobuf.Empty)
-        returns (sysconfig.protobuf.TimeZoneAreas);
+    rpc ListTimeZoneRegions (google.protobuf.Empty)
+        returns (sysconfig.protobuf.TimeZoneRegions);
 
-    // List countries, optionally within a specific area.
+    // List countries, optionally within a specific region.
     // Results are sorted alphabetically, except that within "Americas"
     // the North American countries (US, Canada, Mexico) appear first
     // in that order (coincidentally, by their westernmost points).
-    rpc ListTimezoneCountries (sysconfig.protobuf.TimeZoneArea)
+    rpc ListTimeZoneCountries (sysconfig.protobuf.TimeZoneRegion)
         returns (sysconfig.protobuf.TimeZoneCountries);
 
-    // List regions within a specified country, optionally also limited by area.
-    // Results are sorted alphabetically, except that within the US the four
-    // major timezone regions (Eastern, Central, Mountain, Pacific) appear in
-    // that order.
+    // List subdivisions within a specified country, optionally also limited by
+    // region.  Results are sorted alphabetically, except that within the US the
+    // four major timezone subdivisions (Eastern, Central, Mountain, Pacific)
+    // appear in that order.
     //
-    // If there are no subregions within the specified country, return an empty
-    // response.
-    rpc ListTimezoneRegions (sysconfig.protobuf.TimeZoneLocationFilter)
-        returns (sysconfig.protobuf.TimeZoneRegions);
+    // If there are no subdivisions within the specified country, return an
+    // empty response.
+    rpc ListTimeZoneSubDivisions (sysconfig.protobuf.TimeZoneLocationFilter)
+        returns (sysconfig.protobuf.TimeZoneSubDivisions);
 
     // Obtain canonical time zone specifications, optionally restricted by a
-    // specific area and/or country.
-    rpc ListTimezoneSpecs (sysconfig.protobuf.TimeZoneLocationFilter)
+    // specific region and/or country.
+    rpc ListTimeZoneSpecs (sysconfig.protobuf.TimeZoneLocationFilter)
         returns (sysconfig.protobuf.TimeZoneCanonicalSpecs);
 
     /// Return geographic information about a specific canonical timezone. If no
     /// zone name is specified, return info about the currently configured zone.
-    rpc GetTimezoneSpec (sysconfig.protobuf.TimeZoneCanonicalName)
+    rpc GetTimeZoneSpec (sysconfig.protobuf.TimeZoneCanonicalName)
         returns (sysconfig.protobuf.TimeZoneCanonicalSpec);
 
     /// Get offset information about the specified time zone at the specified
@@ -100,12 +100,12 @@ service SysConfig
     /// specified. Information includes current and
     /// standard time offsets from UTC, and whether Daylight Savings Time (or
     /// Summer Time) is currently in effect.
-    rpc GetTimezoneInfo (sysconfig.protobuf.TimeZoneInfoRequest)
+    rpc GetTimeZoneInfo (sysconfig.protobuf.TimeZoneInfoRequest)
         returns (sysconfig.protobuf.TimeZoneInfo);
 
     /// Configure the system time zone. Return the resulting applied zone
     /// information.
-    rpc SetTimezone (sysconfig.protobuf.TimeZoneConfig)
+    rpc SetTimeZone (sysconfig.protobuf.TimeZoneConfig)
         returns (sysconfig.protobuf.TimeZoneInfo);
 
     //--------------------------------------------------------------------------

@@ -82,14 +82,14 @@ message TimeConfig
 //------------------------------------------------------------------------------
 // Time Zone Configuration
 
-message TimeZoneAreas
+message TimeZoneRegions
 {
-    repeated string areas = 1;
+    repeated string regions = 1;
 }
 
-message TimeZoneArea
+message TimeZoneRegion
 {
-    // Time zone area name. This corresponds to the first component of the
+    // Time zone region name. This corresponds to the first component of the
     // available canonical names, transcribed slightly for more descriptive
     // English names:
     //   - America/*  -> "Americas"
@@ -116,39 +116,39 @@ message TimeZoneCountry
     string name = 2;            // English name, e.g. "United States, "Germany", ...
 }
 
-message TimeZoneRegions
+message TimeZoneSubDivisions
 {
-    // Timezone regions within a country.
+    // Timezone subdivisions within a country.
     // Example: `Eastern`, `Central`, `Mountain`, `Pacific`.
-    repeated string regions = 1;
+    repeated string subdivisions = 1;
 }
 
 message TimeZoneLocation
 {
-    // Country code and/or name, and possibly a region within.
+    // Country code and/or name, and possibly a subdivision within.
     //
     // For example, if included in `TimeZoneConfig()` when invoking `set_timezone()`:
-    //  * `country.code = NO` is sufficient, and equivalent to `canonical_zone = Europe/Berlin`
-    //  * `country.code = US` is insufficient, and requires a named region (e.g. `Pacific`).
+    //  * `country.code = NO` is sufficient, and equivalent to `canonical_zone = Europe/Oslo`
+    //  * `country.code = US` is insufficient, and requires a named subdivision (e.g. `Pacific`).
     //
     // As included in `TimeZoneCanonicalSpec`, this message is guaranteed to
     // include a country specified by both `code` and `name`.  It includes a
-    // `region` if *and only if* that country has more than one time zone.
+    // `subdivision` if *and only if* that country has more than one time zone.
 
     // Country, specified either by its 2-letter code (e.g. "DE") or its name in
     // English (e.g. "Germany").
     TimeZoneCountry country = 1;
 
-    // Region within country. Present only for countries with more than one timezone.
-    string region = 2;
+    // Subdivisions within country. Present only for countries with more than one timezone.
+    optional string subdivision = 2;
 }
 
 message TimeZoneLocationFilter
 {
-    // Optional area (continent or ocean). This can be either the first
+    // Optional region (continent or ocean). This can be either the first
     // component of the canonical name (e.g. "America") or its transcribed name
-    // (e.g. "Americas") - see the `TimeZoneArea` message above.
-    TimeZoneArea area = 1;
+    // (e.g. "Americas") - see the `TimeZoneRegion` message above.
+    TimeZoneRegion region = 1;
 
     // Optional country, identified by either `code` or `name`
     TimeZoneCountry country = 2;
@@ -170,15 +170,15 @@ message TimeZoneCanonicalSpec
     // Canonical name ("Olson" name), e.g. `America/Los_Angeles` or `Etc/UTC`.
     string name = 1;
 
-    // The English name for the area (continent or ocean) where this zone is
+    // The English name for the region (continent or ocean) where this zone is
     // located. This corresponds to the first component of the canonical name,
     // e.g.:
     //   - America/*  -> "Americas"
     //   - Atlantic/* -> "Atlantic Ocean" 
-   //   -  ...
-    string area = 2;
+    //   -  ...
+    string region = 2;
 
-    // One or more countries (and possibly a region within any of these
+    // One or more countries (and possibly a subdivision within any of these
     // countries) where this time zone is used.
     repeated TimeZoneLocation locations = 3;
 
@@ -197,7 +197,7 @@ message TimeZoneConfig
         // Canonical zone name, e.g. "America/Los_Angeles"
         string canonical_zone = 1;
 
-        // Country name and possibly region within.
+        // Country name and possibly subdivision within.
         TimeZoneLocation location = 2;
     }
 }
